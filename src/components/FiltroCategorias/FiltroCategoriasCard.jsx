@@ -23,7 +23,7 @@ export const FiltroCategoriasCard = ({
                         key={categoria.nombre}
                     >
                         <div
-                            className="categoriaPrincipal"
+                            className={`categoriaPrincipal ${categoria.imgCategoria ? "conImagen" : ""}`}
                             onClick={() => toggleCategoria(categoria.nombre)}
                             /**
                              * Con esta simple linea usando elemento style de React si tiene valor imgCategoria la incluimos

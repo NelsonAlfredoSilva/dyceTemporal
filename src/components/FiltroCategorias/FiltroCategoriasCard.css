@@ -62,6 +62,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
     padding: 1rem;
     border-radius: 16px;
     background-color: #EE5625;
@@ -81,6 +82,14 @@
     box-shadow:
         0 10px 25px rgba(0, 0, 0, .12);
 }
+.categoriaPrincipal.conImagen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(85, 85, 85, .35);
+    z-index: 0;
+    pointer-events: none;
+}
 
 .categoriaTitulo {
     width: 100%;
@@ -88,7 +97,6 @@
     align-items: center;
     justify-content: center;
     gap: .5rem;
-    background-color: rgba(0, 0, 0, 0.3);
 }
 
 .categoriaTitulo p {
@@ -103,6 +111,7 @@
     font-weight: 800;
     font-style: normal;
     color: white;
+    z-index: 5;
 }
 
 .subcategoriasContainer {
