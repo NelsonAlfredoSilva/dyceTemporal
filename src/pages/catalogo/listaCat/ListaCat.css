@@ -1,55 +1,94 @@
-.menuProd{
+.menuProd {
     display: flex;
     flex-wrap: wrap;
     gap: 0rem;
     margin: 0;
 }
-.menuProd .menuSidebar{
+
+.menuProd .menuSidebar {
     display: flex;
     width: 20%;
-    border-right: 1px solid grey ;  
+    border-right: 1px solid grey;
 }
-.menuProd .menuProductosContainer{
+
+.menuProd .menuProductosContainer {
     display: flex;
     flex-direction: column;
     width: 80%;
     height: auto;
     background-color: #F8F8F6;
 }
-.menuProd .menuProductosContainer .menuProductosVistaContainer{
+
+.menuProd .menuProductosContainer .menuProductosOp {
     display: flex;
     align-items: center;
     justify-content: end;
+}
+
+.menuProd .menuProductosContainer .menuProductosOp .menuProductosVistaContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     height: 50px;
     font-size: 1.5rem;
+    margin: 0 1.5rem;
 }
-.menuProd .menuProductosContainer .menuProductosVistaContainer .iconVista{
+
+.menuProd .menuProductosContainer .menuProductosOp .menuProductosVistaContainer .iconVista {
     padding: .5rem;
     background-color: rgb(224, 125, 12);
     border-radius: 50px;
     transition: all 0.2s ease;
 }
-.menuProd .menuProductosContainer .menuProductosVistaContainer .iconVista:hover{
+
+.menuProd .menuProductosContainer .menuProductosOp .menuProductosVistaContainer .iconVista:hover {
     transform: translateY(-2px);
 }
-.menuProd .menuProductosContainer .menuCategoriasActivas{
+
+.menuProd .menuProductosContainer .menuProductosOp .menuProductosOrdenamiento {
+    width: auto;
     display: flex;
     align-items: center;
-    justify-content:  space-between;
+    justify-content: center;
+}
+
+.menuProd .menuProductosContainer .menuProductosOp .menuProductosOrdenamiento .selectorOrdenamiento {
+    border-style: none;
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    border-radius: 50px;
+    outline: 1px solid rgb(224, 125, 12) ;
+    padding: 3px;
+    margin: 2px;
+    border-radius: 50px;
+    background-color: rgb(255, 255, 255);
+    font-size: .8rem;
+    cursor: pointer;
+    text-align: center;
+
+}
+
+.menuProd .menuProductosContainer .menuCategoriasActivas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     justify-content: end;
     gap: 1rem;
     height: 50px;
     overflow: hidden;
 }
 
-.menuProd .menuProductosContainer .menuCategoriasProd{
+.menuProd .menuProductosContainer .menuCategoriasProd {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
     height: auto;
 }
-.menuProd .menuProductosContainer .menuCategoriasActivas .menuCategoriaTag{
+
+.menuProd .menuProductosContainer .menuCategoriasActivas .menuCategoriaTag {
     background-color: rgb(127, 194, 127);
     display: flex;
     align-items: center;
@@ -58,50 +97,90 @@
     padding: .5rem;
     border-radius: 15px;
     border: 1px solid green;
+    margin: 0 .5rem;
 }
-.menuFiltroResponsive{
+
+.menuFiltroResponsive {
     display: none;
 }
-@media (max-width:480px){
-    .menuProd{
+.btnAbrirFiltros,
+.menuSidebarHeader {
+    display: none;
+}
+@media (max-width: 480px) {
+
+    /* ---------- Layout general ---------- */
+    .menuProd {
         flex-direction: column;
         align-items: center;
-        justify-content: center;
     }
-    .menuProd .menuSidebar{
+
+    .menuProd .menuProductosContainer {
         width: 100%;
-        align-items: center;
-        justify-content: end;
     }
-    .menuCategoriasActivas{
+
+    .menuProd .menuProductosContainer .menuCategoriasActivas {
         height: auto;
         flex-wrap: wrap;
+        justify-content: center;
     }
 
-    .menuFiltroResponsive{
-        display:flex;
-        margin: .2rem 2rem;
-        bottom:1rem;
-        font-size:1.4rem;
-        padding:.6rem;
-        border-radius:25%;
-        background:rgb(255, 255, 255);
-        box-shadow:0 5px 5px rgba(0,0,0,.25);
-        cursor:pointer;
-
+    /* ---------- Barra de opciones (filtros / vista / orden) ---------- */
+    .menuProd .menuProductosContainer .menuProductosOp {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        width: 100%;
+        padding: 0.8rem 1rem;
+        box-sizing: border-box;
     }
 
-    .menuProd .menuSidebar.menuSidebarAbierto{
-
-        left:0;
-
+    .menuProd .menuProductosContainer .menuProductosOp .menuProductosVistaContainer {
+        margin: 0;
+        height: auto;
     }
 
-    .menuOverlayFiltros{
-        position:fixed;
-        inset:0;
-        background:rgba(0,0,0,.45);
-        z-index:6000;
+    .btnAbrirFiltros {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.3rem 0.5rem;
+        border: 2px solid #EB4C1A;
+        border-radius: 50px;
+        background: white;
+        cursor: pointer;
     }
 
+    /* ---------- Panel de categorías (pantalla completa) ---------- */
+    .menuProd .menuSidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        padding: 1rem;
+        box-sizing: border-box;
+        overflow-y: auto;
+        background: white;
+        border-right: none;
+        z-index: 200;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .menuProd .menuSidebar.menuSidebarAbierto {
+        transform: translateX(0);
+    }
+
+    .menuSidebarHeader {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .cerrarSidebar {
+        font-size: 1.8rem;
+        cursor: pointer;
+    }
 }

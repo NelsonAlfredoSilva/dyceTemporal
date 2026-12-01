@@ -45,7 +45,14 @@
     overflow: hidden;
     position: relative;
 }
-
+.nosotros .nosotrosContainerImg::before{
+     content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(85, 85, 85, .35);
+    z-index: 0;
+    pointer-events: none;
+}
 .separadorSvg {
     background-image: url("../../assets/nosotrosDesign.svg");
     width: 100%;

@@ -59,7 +59,51 @@
 
 .menuSubcategoria:hover,
 .menuSubcategoriaSeleccionada {
-    background-color: rgb(214, 138, 37);
+    background-color: #EE5625;
     color: white;
     border-radius: 5px;
+}
+@media (max-width: 480px) {
+
+    .menuCategorias {
+        padding: 0.5rem;
+        box-sizing: border-box;
+    }
+
+    .menuCategorias .tituloFiltros {
+        width: 100%;
+        font-size: 1.2rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .menuCategoriasLista {
+        width: 100%;
+        gap: 0.4rem;
+    }
+
+    .menuCategoriaItem {
+        width: 100%;
+    }
+
+    .menuCategoriaPrincipal {
+        margin: 0;
+        padding: 1rem;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    .menuCategoriaPrincipal:hover {
+        transform: none;
+    }
+
+    .menuSubcategorias {
+        padding-left: 0.5rem;
+        margin-top: 0.3rem;
+    }
+
+    .menuSubcategoria {
+        padding: 0.9rem 0.8rem;
+        font-size: 1rem;
+        border-bottom: 1px solid #eee;
+    }
 }

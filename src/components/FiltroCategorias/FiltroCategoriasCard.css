@@ -132,7 +132,8 @@
     margin: 1rem 0;
     padding: 1rem;
     border-radius: 12px;
-    background-color: rgb(214, 138, 37);
+    background-color: #EE5625;
+    color: white;
     cursor: pointer;
     transition:
         transform .2s ease,

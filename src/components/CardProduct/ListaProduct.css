@@ -139,24 +139,61 @@
 
 /* RESPONSIVE CELUS */
 @media (max-width: 480px) {
+
     .listaProductContainer {
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        grid-template-areas:
+            "img content"
+            "img right";
+        column-gap: 0.8rem;
+        row-gap: 0.3rem;
+        align-items: center;
         height: auto;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 0.8rem;
+        margin: 0.4rem 1rem;
+        padding: 0.7rem;
+        border-radius: 12px;
+        box-sizing: border-box;
     }
+
 
     .listaProductContainer .listaProductImg {
-        width: 100%;
-        height: 140px;
-        margin-bottom: 0.5rem;
+        grid-area: img;
+        width: 80px;
+        height: 80px;
+        margin: 0;
+        border-radius: 10px;
     }
 
+    .listaProductContainer .listaProductContent {
+        grid-area: content;
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+    }
+
+    .listaProductContainer .listaProductContent .-titulo {
+        font-size: 0.95rem;
+        line-height: 1.2;
+    }
+
+    .listaProductContainer .listaProductContent .-desc {
+        font-size: 0.7rem;
+        display: -webkit-box;
+        overflow: hidden;
+    }
     .listaProductContainer .listaProductRight {
+        grid-area: right;
         flex-direction: row;
-        width: 100%;
-        justify-content: space-between;
         align-items: center;
-        margin-top: 0.5rem;
+        justify-content: space-between;
+        height: auto;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    .listaProductContainer .-prec {
+        font-size: 1.1rem;
     }
 }

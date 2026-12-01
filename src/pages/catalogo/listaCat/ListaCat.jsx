@@ -6,11 +6,13 @@ import { FiltroCategorias } from "../../../components/FiltroCategorias/FiltroCat
 import { Buscador } from "../../../components/Buscador/Buscador";
 import { WspFloat } from "../../../components/WspFloat/WspFloat";
 import { useProductos } from "../../../context/ProductosContext";
+import { SubirFloat } from "../../../components/SubirFloat/SubirFloat";
 
 import "./ListaCat.css";
 export const ListaCat = ({ }) => {
     const location = useLocation();
     const { productos, categorias } = useProductos();
+    const [orden, setOrden] = useState("");
 
     const [busqueda, setBusqueda] = useState('');
     const [subFiltradas, setSubFiltradas] = useState(
@@ -26,14 +28,29 @@ export const ListaCat = ({ }) => {
             subFiltradas.includes(p.subcategoria)
         )
         .filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase()) || p.descripcion.toLowerCase().includes(busqueda.toLowerCase())
-        );
+        )
+        // ordenamiento de productos por precio y stock
+        .sort((a, b) => {
+            switch (orden) {
+                case "precio-asc": return a.prec - b.prec;
+                case "precio-desc": return b.prec - a.prec;
+                case "disponibilidad":
+                    return (b.stock > 0) - (a.stock > 0);
+                case "nombre-asc": return a.nombre.localeCompare(b.nombre, "es");
+                case "nombre-desc": return b.nombre.localeCompare(a.nombre, "es");
+                default: return 0;
+            }
+        });
 
 
 
 
-   return (
+
+
+    return (
         <>
             <WspFloat></WspFloat>
+            <SubirFloat></SubirFloat>
             <section className="catalogoFiltros">
                 <Buscador onBuscar={setBusqueda} />
             </section>
@@ -47,27 +64,53 @@ export const ListaCat = ({ }) => {
                 )}
 
                 <aside className={`menuSidebar ${mostrarFiltros ? "menuSidebarAbierto" : ""}`}>
-                    <ion-icon
-                        name="options-outline"
-                        className="menuFiltroResponsive"
-                        onClick={() => setMostrarFiltros(!mostrarFiltros)}
-                    ></ion-icon>
+
+                    <div className="menuSidebarHeader">
+                        <ion-icon
+                            name="close-outline"
+                            class="cerrarSidebar"
+                            onClick={() => setMostrarFiltros(false)}
+                        ></ion-icon>
+                    </div>
+
                     <FiltroCategorias
                         categorias={categorias}
                         seleccionadas={subFiltradas}
-                        onFiltrar={setSubFiltradas}
+                        onFiltrar={(subs) => {
+                            setSubFiltradas(subs);
+                            setMostrarFiltros(false); // cierra el panel al elegir
+                        }}
                         variante="menu"
                     />
+
                 </aside>
 
                 <div className="menuProductosContainer">
-                    
-                    <div className="menuProductosVistaContainer">
-                        <ion-icon 
-                            name={vista === "grid" ? "list-outline" : "grid-outline"}
-                            className="iconVista"
-                            onClick={() => setVista(vista === "grid" ? "list" : "grid")}
-                        ></ion-icon>
+
+                    <div className="menuProductosOp">
+                        <button
+                            className="btnAbrirFiltros"
+                            onClick={() => setMostrarFiltros(true)}
+                        >
+                            <ion-icon name="options-outline"></ion-icon>
+                            Filtros
+                        </button>
+                        <div className="menuProductosOrdenamiento">
+                            <select className="selectorOrdenamiento" value={orden} onChange={(e) => setOrden(e.target.value)}>
+                                <option value="nombre-asc">Nombre (A-Z)</option>
+                                <option value="nombre-desc">Nombre (Z-A)</option>
+                                <option value="precio-asc">Menor precio</option>
+                                <option value="precio-desc">Mayor precio</option>
+                                <option value="disponibilidad">Stock</option>
+                            </select>
+                        </div>
+                        <div className="menuProductosVistaContainer">
+                            <ion-icon
+                                name={vista === "grid" ? "list-outline" : "grid-outline"}
+                                className="iconVista"
+                                onClick={() => setVista(vista === "grid" ? "list" : "grid")}
+                            ></ion-icon>
+                        </div>
                     </div>
 
                     <div className="menuCategoriasActivas">

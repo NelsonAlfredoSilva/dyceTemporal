@@ -28,3 +28,19 @@
     overflow: hidden;
     margin: .5rem;
 }
+
+@media (max-width: 480px) {
+
+    .homeValores {
+        width: 100%;
+        height: auto;
+        min-height: 450px;
+        flex-direction: column;
+    }
+
+    .homeValoresGrid {
+        flex-wrap: wrap;
+        height: auto;
+        gap: 1rem;
+    }
+}

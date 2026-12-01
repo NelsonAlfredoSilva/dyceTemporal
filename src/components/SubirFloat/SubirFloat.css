@@ -1,0 +1,25 @@
+.subirFloat {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99;
+    background-color: #EE5625;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.subirFloat:hover {
+    transform: translateY(-3px);
+}
+
+.subirFloat ion-icon {
+    font-size: 22px;
+    color: white;
+}
