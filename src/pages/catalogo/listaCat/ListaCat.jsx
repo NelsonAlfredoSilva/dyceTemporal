@@ -2,16 +2,17 @@ import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { CardProduct } from "../../../components/CardProduct/CardProduct";
 import { ListaProduct } from "../../../components/CardProduct/ListaProduct";
-import { FiltroCategorias } from "../../../components/FiltroCategorias/FiltroCategorias";
+import { FiltroRubro } from "../../../components/FiltroCategorias/FiltroRubro";
 import { Buscador } from "../../../components/Buscador/Buscador";
 import { WspFloat } from "../../../components/WspFloat/WspFloat";
-import { useProductos } from "../../../context/ProductosContext";
 import { SubirFloat } from "../../../components/SubirFloat/SubirFloat";
+import { useProductos } from "../../../context/ProductosContext";
 
 import "./ListaCat.css";
-export const ListaCat = ({ }) => {
+
+export const ListaCat = () => {
     const location = useLocation();
-    const { productos, categorias } = useProductos();
+    const { productos } = useProductos();
     const [orden, setOrden] = useState("");
 
     const [busqueda, setBusqueda] = useState('');
@@ -21,15 +22,29 @@ export const ListaCat = ({ }) => {
     const [mostrarFiltros, setMostrarFiltros] = useState(false);
     const [vista, setVista] = useState("list");
 
+    // Rubros de la subcategoría activa y rubros seleccionados
+    const [rubroSeleccionado, setRubroSeleccionado] = useState([]);
+
+    const rubrosDisponibles = [...new Set(
+        productos
+            .filter(p => subFiltradas.length === 0 || subFiltradas.includes(p.subcategoria))
+            .map(p => p.rubro)
+            .filter(Boolean)
+    )];
 
     const productosFiltrados = productos
         .filter(p =>
             subFiltradas.length === 0 ||
             subFiltradas.includes(p.subcategoria)
         )
-        .filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase()) || p.descripcion.toLowerCase().includes(busqueda.toLowerCase())
+        .filter(p =>
+            rubroSeleccionado.length === 0 ||
+            rubroSeleccionado.includes(p.rubro)
         )
-        // ordenamiento de productos por precio y stock
+        .filter(p =>
+            p.nombre.toLowerCase().includes(busqueda.toLowerCase()) ||
+            p.descripcion.toLowerCase().includes(busqueda.toLowerCase())
+        )
         .sort((a, b) => {
             switch (orden) {
                 case "precio-asc": return a.prec - b.prec;
@@ -42,15 +57,10 @@ export const ListaCat = ({ }) => {
             }
         });
 
-
-
-
-
-
     return (
         <>
-            <WspFloat></WspFloat>
-            <SubirFloat></SubirFloat>
+            <WspFloat />
+            <SubirFloat />
             <section className="catalogoFiltros">
                 <Buscador onBuscar={setBusqueda} />
             </section>
@@ -68,19 +78,18 @@ export const ListaCat = ({ }) => {
                     <div className="menuSidebarHeader">
                         <ion-icon
                             name="close-outline"
-                            class="cerrarSidebar"
+                            className="cerrarSidebar"
                             onClick={() => setMostrarFiltros(false)}
                         ></ion-icon>
                     </div>
 
-                    <FiltroCategorias
-                        categorias={categorias}
-                        seleccionadas={subFiltradas}
-                        onFiltrar={(subs) => {
-                            setSubFiltradas(subs);
-                            setMostrarFiltros(false); // cierra el panel al elegir
+                    <FiltroRubro
+                        rubros={rubrosDisponibles}
+                        seleccionados={rubroSeleccionado}
+                        onFiltrar={(rubros) => {
+                            setRubroSeleccionado(rubros);
+                            setMostrarFiltros(false);
                         }}
-                        variante="menu"
                     />
 
                 </aside>
@@ -127,9 +136,21 @@ export const ListaCat = ({ }) => {
                                 ></ion-icon>
                             </div>
                         ))}
+                        {rubroSeleccionado.map(rubro => (
+                            <div className="menuCategoriaTag" key={rubro}>
+                                <span>{rubro}</span>
+                                <ion-icon
+                                    name="close-outline"
+                                    onClick={() =>
+                                        setRubroSeleccionado(
+                                            rubroSeleccionado.filter(r => r !== rubro)
+                                        )
+                                    }
+                                ></ion-icon>
+                            </div>
+                        ))}
                     </div>
 
-                    {/* NUEVO: Le pasamos la clase dinámica `grid` o `list` al contenedor */}
                     <div className={`menuCategoriasProd ${vista}`}>
                         {productosFiltrados.map(producto => (
                             vista === "grid" ? (
@@ -145,6 +166,5 @@ export const ListaCat = ({ }) => {
             </section>
         </>
     );
-
-}
+};
 /*-- CATALOGO*/
