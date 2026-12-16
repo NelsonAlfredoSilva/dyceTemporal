@@ -2,13 +2,15 @@ import { useFiltroCategorias } from "./useFiltroCategoria.js";
 import "./FiltroCategoriasMenu.css";
 
 export const FiltroRubro = ({
-    rubros,
-    seleccionados,
+    nombrerubro = [],
+    seleccionados = [],
     onFiltrar
 }) => {
     const { toggleSubcategoria } = useFiltroCategorias(seleccionados, onFiltrar);
 
-    if (!rubros.length) return null;
+    if (!Array.isArray(nombrerubro) || nombrerubro.length === 0) {
+        return null;
+    }
 
     return (
         <div className="menuCategorias">
@@ -18,7 +20,7 @@ export const FiltroRubro = ({
 
             <div className="menuCategoriasLista">
                 <div className="menuSubcategorias">
-                    {rubros.map((rubro) => (
+                    {nombrerubro.map((rubro) => (
                         <div
                             className={`menuSubcategoria ${
                                 seleccionados.includes(rubro)
@@ -29,7 +31,9 @@ export const FiltroRubro = ({
                             onClick={() => toggleSubcategoria(rubro, false)}
                         >
                             {rubro}
+                            
                         </div>
+                        
                     ))}
                 </div>
             </div>

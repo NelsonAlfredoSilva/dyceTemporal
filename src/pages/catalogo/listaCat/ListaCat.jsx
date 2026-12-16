@@ -28,9 +28,14 @@ export const ListaCat = () => {
     const rubrosDisponibles = [...new Set(
         productos
             .filter(p => subFiltradas.length === 0 || subFiltradas.includes(p.subcategoria))
-            .map(p => p.rubro)
+            .map(p => p.nombrerubro)
             .filter(Boolean)
     )];
+    console.log({
+    subFiltradas,
+    rubrosDisponibles,
+    muestraProducto: productos[0]
+});
 
     const productosFiltrados = productos
         .filter(p =>
@@ -39,7 +44,7 @@ export const ListaCat = () => {
         )
         .filter(p =>
             rubroSeleccionado.length === 0 ||
-            rubroSeleccionado.includes(p.rubro)
+            rubroSeleccionado.includes(p.nombrerubro)
         )
         .filter(p =>
             p.nombre.toLowerCase().includes(busqueda.toLowerCase()) ||
@@ -84,13 +89,16 @@ export const ListaCat = () => {
                     </div>
 
                     <FiltroRubro
-                        rubros={rubrosDisponibles}
+                        nombreRubro={rubrosDisponibles}
                         seleccionados={rubroSeleccionado}
                         onFiltrar={(rubros) => {
                             setRubroSeleccionado(rubros);
                             setMostrarFiltros(false);
+                            
                         }}
                     />
+                    
+                    
 
                 </aside>
 
