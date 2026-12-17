@@ -99,6 +99,11 @@
     border: 1px solid green;
     margin: 0 .5rem;
 }
+.menuProd .menuProductosContainer .menuCategoriasActivas .menuCategoriaRubro {
+    background-color: rgb(240, 109, 34) ; /* ejemplo violeta */
+    border-color: rgb(167, 102, 29) ;
+    color: white;
+}
 
 .menuFiltroResponsive {
     display: none;

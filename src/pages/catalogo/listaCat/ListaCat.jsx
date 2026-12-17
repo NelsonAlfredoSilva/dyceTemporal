@@ -89,7 +89,7 @@ export const ListaCat = () => {
                     </div>
 
                     <FiltroRubro
-                        nombreRubro={rubrosDisponibles}
+                        nombrerubro={rubrosDisponibles}
                         seleccionados={rubroSeleccionado}
                         onFiltrar={(rubros) => {
                             setRubroSeleccionado(rubros);
@@ -145,7 +145,7 @@ export const ListaCat = () => {
                             </div>
                         ))}
                         {rubroSeleccionado.map(rubro => (
-                            <div className="menuCategoriaTag" key={rubro}>
+                            <div className="menuCategoriaTag menuCategoriaRubro" key={rubro}>
                                 <span>{rubro}</span>
                                 <ion-icon
                                     name="close-outline"

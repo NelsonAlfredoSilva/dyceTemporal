@@ -7,7 +7,9 @@ export const FiltroRubro = ({
     onFiltrar
 }) => {
     const { toggleSubcategoria } = useFiltroCategorias(seleccionados, onFiltrar);
-
+    //verifica que el array no venga vacio o con cosas que no correspondan (ej:objetos o string)
+    //Array.isArray(nombrerubro) --> si no es array  no muestra nada
+    //nombrerubro.length === 0 --> si el array viene vacio no muestra nada
     if (!Array.isArray(nombrerubro) || nombrerubro.length === 0) {
         return null;
     }
@@ -31,9 +33,7 @@ export const FiltroRubro = ({
                             onClick={() => toggleSubcategoria(rubro, false)}
                         >
                             {rubro}
-                            
                         </div>
-                        
                     ))}
                 </div>
             </div>
